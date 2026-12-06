@@ -729,7 +729,7 @@ p {
 
 /* Craft & Editorial Showcase */
 .craft-section {
-  padding: 88px 0;
+  padding: 68px 0;
   background: var(--ivory-50);
   border-bottom: 1px solid var(--ivory-200);
 }
@@ -826,15 +826,16 @@ p {
 
 /* Media Section: Real Instagram Reels & Official Photo Gallery */
 .media-section {
-  padding: 96px 0;
+  padding: 68px 0;
   background: var(--burgundy-900);
   color: var(--ivory-50);
   border-bottom: 1px solid rgba(216, 180, 103, 0.25);
 }
 
+.media-section .section-header-split h2,
 .media-section h2,
 .media-section h3 {
-  color: var(--ivory-50);
+  color: var(--white);
 }
 
 .media-section .section-desc {
@@ -2793,7 +2794,7 @@ p {
   .events-section,
   .faq-section,
   .contact-section {
-    padding: 48px 0;
+    padding: 40px 0;
   }
 
   .section-header-split,
