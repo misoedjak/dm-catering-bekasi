@@ -1407,36 +1407,69 @@ p {
   background: var(--burgundy-900);
   color: var(--ivory-50);
   border-radius: var(--radius-md);
-  padding: 18px 22px;
-  margin-bottom: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.bonus-stalls-head {
+.bonus-stalls-details {
+  padding: 14px 18px;
+}
+
+.bonus-stalls-summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.bonus-stalls-head strong {
+.bonus-stalls-summary::-webkit-details-marker {
+  display: none;
+}
+
+.bonus-stalls-summary strong {
+  display: block;
   color: var(--gold-400);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
-.bonus-stalls-head span {
-  font-size: 0.82rem;
+.bonus-stalls-summary span {
+  display: block;
+  font-size: 0.78rem;
   color: rgba(251, 247, 242, 0.78);
+  margin-top: 2px;
+}
+
+.bonus-toggle-pill {
+  flex-shrink: 0;
+  font-size: 0.76rem !important;
+  font-weight: 600;
+  color: var(--white) !important;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(240, 223, 200, 0.32);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  margin-top: 0 !important;
+}
+
+.bonus-toggle-pill::after {
+  content: " +";
+}
+
+.bonus-stalls-details[open] .bonus-toggle-pill::after {
+  content: " −";
 }
 
 .bonus-stalls-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(240, 223, 200, 0.16);
 }
 
 .stall-chip {
@@ -2942,8 +2975,19 @@ p {
     object-fit: contain;
   }
 
+  .venue-toolbar {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
   .venue-controls-right {
     width: 100%;
+    gap: 8px;
+  }
+
+  .venue-only-avail {
+    font-size: 0.82rem;
+    margin-bottom: 12px;
   }
 
   .venue-sort,

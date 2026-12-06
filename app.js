@@ -92,26 +92,32 @@
       .join("");
   }
 
-  // 1. Render Bonus Gubukan Strip for All-In + Venue
+  // 1. Render Bonus Gubukan Strip for All-In + Venue (Collapsible on mobile to keep venue list immediately visible)
   function renderBonusStalls() {
     const container = document.getElementById("bonus-stalls-strip");
     if (!container) return;
     const stalls = data.bonusStallsByPax[state.venuePax] || [];
     const paxLabel = state.venuePax.toLocaleString("id-ID");
+    const isDesktop = window.innerWidth > 680;
 
     container.innerHTML = `
-      <div class="bonus-stalls-head">
-        <strong>Bonus Gubukan &amp; After-Akad Termasuk (${paxLabel} Pax)</strong>
-        <span>Otomatis termasuk di seluruh paket All-In + Venue resmi</span>
-      </div>
-      <div class="bonus-stalls-list">
-        ${stalls
-          .map(
-            (s) =>
-              `<span class="stall-chip">${escapeHtml(s.name)} <em>${escapeHtml(s.qty)}</em></span>`
-          )
-          .join("")}
-      </div>
+      <details class="bonus-stalls-details" ${isDesktop ? "open" : ""}>
+        <summary class="bonus-stalls-summary">
+          <div>
+            <strong>Bonus Gubukan &amp; After-Akad Termasuk (${paxLabel} Pax)</strong>
+            <span>${stalls.length} menu otomatis termasuk di semua gedung</span>
+          </div>
+          <span class="bonus-toggle-pill">Rincian</span>
+        </summary>
+        <div class="bonus-stalls-list">
+          ${stalls
+            .map(
+              (s) =>
+                `<span class="stall-chip">${escapeHtml(s.name)} <em>${escapeHtml(s.qty)}</em></span>`
+            )
+            .join("")}
+        </div>
+      </details>
     `;
   }
 
